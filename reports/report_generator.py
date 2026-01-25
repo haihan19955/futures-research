@@ -181,6 +181,7 @@ class ReportGenerator:
         strategy_name: str = "Strategy",
         save_path: Optional[Path] = None,
         include_charts: bool = True,
+        report_dir: Optional[Path] = None,
     ) -> str:
         """
         Generate HTML report with embedded charts.
@@ -190,6 +191,7 @@ class ReportGenerator:
             strategy_name: Name of strategy
             save_path: Path to save report
             include_charts: Include visualization charts
+            report_dir: Base directory for report (will create report subdirectory if None)
 
         Returns:
             HTML string
@@ -199,7 +201,17 @@ class ReportGenerator:
         # Generate charts if requested
         chart_paths = {}
         if include_charts:
-            charts_dir = self.output_dir / 'charts'
+            # Create report directory if not provided
+            if report_dir is None:
+                timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+                report_dir = self.output_dir / f"report_{strategy_name}_{timestamp}"
+            else:
+                report_dir = Path(report_dir)
+            
+            report_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Save charts in report directory for easier relative path referencing
+            charts_dir = report_dir / 'charts'
             charts_dir.mkdir(exist_ok=True)
 
             # Equity curve
@@ -401,7 +413,7 @@ class ReportGenerator:
 
         if format in ['html', 'both']:
             html_path = report_dir / 'report.html'
-            self.generate_html_report(result, strategy_name, save_path=html_path)
+            self.generate_html_report(result, strategy_name, save_path=html_path, report_dir=report_dir)
             output_paths['html'] = html_path
 
         logger.info(f"Generated full report in {report_dir}")
