@@ -5,7 +5,7 @@ from typing import Optional, Dict
 import pandas as pd
 
 from .base_loader import BaseDataLoader
-from ...utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 

@@ -7,6 +7,8 @@ from .date_utils import (
     is_trading_day,
     get_contract_month_code,
     parse_contract_symbol,
+    get_expiry_date,
+    align_timestamps,
 )
 from .math_utils import (
     rolling_window,
@@ -22,6 +24,7 @@ from .io_utils import (
     load_pickle,
     save_json,
     load_json,
+    get_file_age_days,
 )
 
 __all__ = [
@@ -34,6 +37,8 @@ __all__ = [
     "is_trading_day",
     "get_contract_month_code",
     "parse_contract_symbol",
+    "get_expiry_date",
+    "align_timestamps",
     # Math utilities
     "rolling_window",
     "exponential_weights",
@@ -47,4 +52,5 @@ __all__ = [
     "load_pickle",
     "save_json",
     "load_json",
+    "get_file_age_days",
 ]

@@ -27,9 +27,9 @@ def create_sample_data():
 
     np.random.seed(42)
     close_prices = 4000 + np.cumsum(np.random.randn(len(dates)) * 20)
-    high_prices = close_prices + np.random.uniform(5, 20, len(dates))
-    low_prices = close_prices - np.random.uniform(5, 20, len(dates))
     open_prices = close_prices + np.random.uniform(-10, 10, len(dates))
+    high_prices = np.maximum(close_prices, open_prices) + np.random.uniform(5, 20, len(dates))
+    low_prices = np.minimum(close_prices, open_prices) - np.random.uniform(5, 20, len(dates))
     volume = np.random.randint(100000, 500000, len(dates))
 
     df = pd.DataFrame({
@@ -117,9 +117,9 @@ def example_data_validation():
     # Validate
     try:
         loader.validate_data(data)
-        logger.info("✓ Data validation passed")
+        logger.info("Data validation passed")
     except ValueError as e:
-        logger.error(f"✗ Data validation failed: {e}")
+        logger.error(f"Data validation failed: {e}")
 
 
 if __name__ == "__main__":

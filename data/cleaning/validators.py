@@ -3,7 +3,7 @@ from typing import List, Tuple
 import pandas as pd
 import numpy as np
 
-from ...utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 

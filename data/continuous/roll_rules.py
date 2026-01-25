@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import List, Tuple
 import pandas as pd
 
-from ...utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 
