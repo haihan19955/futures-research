@@ -1,0 +1,67 @@
+# Futures instrument definitions
+# CME Group futures contracts
+
+instruments:
+  ES:
+    name: "E-mini S&P 500"
+    exchange: "CME"
+    asset_class: "equity_index"
+    tick_size: 0.25
+    tick_value: 12.50
+    multiplier: 50
+    currency: "USD"
+    trading_hours:
+      start: "18:00"
+      end: "17:00"  # Next day
+    roll_rule: "volume"  # or "open_interest", "calendar"
+    roll_days_before_expiry: 5
+
+  NQ:
+    name: "E-mini NASDAQ-100"
+    exchange: "CME"
+    asset_class: "equity_index"
+    tick_size: 0.25
+    tick_value: 5.00
+    multiplier: 20
+    currency: "USD"
+    trading_hours:
+      start: "18:00"
+      end: "17:00"
+    roll_rule: "volume"
+    roll_days_before_expiry: 5
+
+  CL:
+    name: "Crude Oil"
+    exchange: "NYMEX"
+    asset_class: "energy"
+    tick_size: 0.01
+    tick_value: 10.00
+    multiplier: 1000
+    currency: "USD"
+    trading_hours:
+      start: "18:00"
+      end: "17:00"
+    roll_rule: "volume"
+    roll_days_before_expiry: 3
+
+  GC:
+    name: "Gold"
+    exchange: "COMEX"
+    asset_class: "metals"
+    tick_size: 0.10
+    tick_value: 10.00
+    multiplier: 100
+    currency: "USD"
+    trading_hours:
+      start: "18:00"
+      end: "17:00"
+    roll_rule: "volume"
+    roll_days_before_expiry: 3
+
+# Default settings for continuous futures construction
+continuous_defaults:
+  roll_method: "volume"  # volume, open_interest, calendar
+  roll_offset_days: 5
+  adjustment_method: "panama"  # panama, ratio, difference
+  min_volume_threshold: 1000
+  min_oi_threshold: 5000
