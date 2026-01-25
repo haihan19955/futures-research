@@ -16,8 +16,8 @@ from datetime import datetime
 import pandas as pd
 
 from data.loaders.csv_loader import CSVDataLoader
-from indicators import SMA, ATR, BollingerBands
-from research.volatility import RealizedVolatility, VolatilityRegimeDetector
+from indicators import SimpleMovingAverage, ATR, BollingerBands
+from research.volatility import RealizedVolatility
 from research.regime import RuleBasedRegime
 from signals import MovingAverageCrossover, RSIOversoldOverbought, CompositeSignal
 from strategies import MomentumStrategy, WalkForwardOptimizer
@@ -67,8 +67,8 @@ def main():
     logger.info("=" * 80)
 
     # Add technical indicators
-    sma_20 = SMA(period=20)
-    sma_50 = SMA(period=50)
+    sma_20 = SimpleMovingAverage(period=20)
+    sma_50 = SimpleMovingAverage(period=50)
     atr = ATR(period=14)
     bb = BollingerBands(period=20, num_std=2.0)
 
@@ -98,9 +98,11 @@ def main():
     logger.info(f"Current Close-to-Close Vol: {vol_cc.iloc[-1]:.2%}")
     logger.info(f"Current Yang-Zhang Vol: {vol_yz.iloc[-1]:.2%}")
 
-    # Volatility regime detection
-    vol_regime_detector = VolatilityRegimeDetector(method='percentile')
-    vol_regimes = vol_regime_detector.detect(vol_cc)
+    # Volatility regime detection (using simple percentile thresholds)
+    vol_percentiles = vol_cc.quantile([0.33, 0.67])
+    vol_regimes = pd.Series('medium', index=vol_cc.index)
+    vol_regimes[vol_cc < vol_percentiles.iloc[0]] = 'low'
+    vol_regimes[vol_cc > vol_percentiles.iloc[1]] = 'high'
 
     regime_counts = vol_regimes.value_counts()
     logger.info(f"Volatility Regime Distribution:")
@@ -108,16 +110,15 @@ def main():
         logger.info(f"  {regime}: {count} days ({count/len(vol_regimes)*100:.1f}%)")
 
     # Market regime detection
-    regime_detector = RuleBasedRegime(
-        trend_period=50,
-        volatility_period=20,
-    )
-    market_regimes = regime_detector.detect(data)
+    regime_detector = RuleBasedRegime()
+    market_regimes_df = regime_detector.detect_comprehensive_regime(data)
 
-    regime_counts = market_regimes.value_counts()
     logger.info(f"\nMarket Regime Distribution:")
-    for regime, count in regime_counts.items():
-        logger.info(f"  {regime}: {count} days ({count/len(market_regimes)*100:.1f}%)")
+    for col in ['trend', 'volatility', 'momentum']:
+        regime_counts = market_regimes_df[col].value_counts()
+        logger.info(f"\n{col.capitalize()} Regimes:")
+        for regime, count in regime_counts.items():
+            logger.info(f"  {regime}: {count} days ({count/len(market_regimes_df)*100:.1f}%)")
 
     # ========================================================================
     # STEP 4: Signal Generation
@@ -180,7 +181,7 @@ def main():
     logger.info(f"  OOS Max Drawdown: {wf_result['overall_oos_metrics']['max_drawdown']:.2%}")
 
     # Use best parameters from walk-forward
-    best_params = wf_result['walk_forward_results'][0]['best_parameters']
+    best_params = wf_result['walk_forward_results'][0]['best_params']
     logger.info(f"\nUsing parameters: {best_params}")
 
     # ========================================================================
@@ -366,18 +367,18 @@ def main():
     logger.info("=" * 80)
 
     logger.info(f"\nSystem Components Demonstrated:")
-    logger.info(f"  ✓ Data Loading & Management")
-    logger.info(f"  ✓ Technical Indicators")
-    logger.info(f"  ✓ Research Analysis (Volatility, Regimes)")
-    logger.info(f"  ✓ Signal Generation & Combination")
-    logger.info(f"  ✓ Strategy Development")
-    logger.info(f"  ✓ Walk-Forward Optimization")
-    logger.info(f"  ✓ Backtesting Engine")
-    logger.info(f"  ✓ Risk Management")
-    logger.info(f"  ✓ Execution Simulation")
-    logger.info(f"  ✓ Portfolio Management")
-    logger.info(f"  ✓ Performance Reporting")
-    logger.info(f"  ✓ Visualization")
+    logger.info(f"  [OK] Data Loading & Management")
+    logger.info(f"  [OK] Technical Indicators")
+    logger.info(f"  [OK] Research Analysis (Volatility, Regimes)")
+    logger.info(f"  [OK] Signal Generation & Combination")
+    logger.info(f"  [OK] Strategy Development")
+    logger.info(f"  [OK] Walk-Forward Optimization")
+    logger.info(f"  [OK] Backtesting Engine")
+    logger.info(f"  [OK] Risk Management")
+    logger.info(f"  [OK] Execution Simulation")
+    logger.info(f"  [OK] Portfolio Management")
+    logger.info(f"  [OK] Performance Reporting")
+    logger.info(f"  [OK] Visualization")
 
     logger.info(f"\nFinal Performance Summary:")
     logger.info(f"  Strategy: ES Momentum")

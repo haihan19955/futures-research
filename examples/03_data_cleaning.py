@@ -84,7 +84,7 @@ def example_validation():
         for issue in ohlc_issues:
             logger.info(f"  - {issue}")
     else:
-        logger.info(f"\n✓ OHLC consistency check passed")
+        logger.info(f"\n[OK] OHLC consistency check passed")
 
 
 def example_cleaning():
@@ -210,7 +210,7 @@ def example_complete_pipeline():
     clean_loader.save_data(clean_data, 'ES_clean', 'daily')
     logger.info(f"  Saved to {clean_dir}")
 
-    logger.info("\n✓ Pipeline completed successfully!")
+    logger.info("\n[OK] Pipeline completed successfully!")
 
 
 if __name__ == "__main__":

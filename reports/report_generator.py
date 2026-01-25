@@ -5,10 +5,10 @@ from typing import Dict, Optional, Any
 from pathlib import Path
 from datetime import datetime
 
-from ..backtest import BacktestResult
-from ..portfolio import Portfolio
-from .visualizations import PerformanceVisualizer
-from ..utils import get_logger
+from backtest import BacktestResult
+from portfolio import Portfolio
+from reports.visualizations import PerformanceVisualizer
+from utils import get_logger
 
 logger = get_logger(__name__)
 
@@ -238,6 +238,9 @@ class ReportGenerator:
             )
             chart_paths['monthly'] = monthly_path
 
+        # Determine color class for total return
+        return_class = "positive" if metrics['total_return'] > 0 else "negative"
+
         # Build HTML
         html_parts = [
             "<!DOCTYPE html>",
@@ -274,7 +277,7 @@ class ReportGenerator:
             "        <div class='metrics'>",
             f"            <div class='metric-card'>",
             f"                <div class='metric-label'>Total Return</div>",
-            f"                <div class='metric-value {\"positive\" if metrics['total_return'] > 0 else \"negative\"}'>{metrics['total_return']:.2%}</div>",
+            f"                <div class='metric-value {return_class}'>{metrics['total_return']:.2%}</div>",
             f"            </div>",
             f"            <div class='metric-card'>",
             f"                <div class='metric-label'>Sharpe Ratio</div>",

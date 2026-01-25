@@ -2,7 +2,7 @@
 import pandas as pd
 
 from .base_strategy import BaseStrategy
-from ..signals import RSIOversoldOverbought, BollingerBandReversion
+from signals import RSIOversoldOverbought, BollingerBandReversion
 
 
 class MeanReversionStrategy(BaseStrategy):

@@ -131,7 +131,7 @@ def example_composite_signals():
     logger.info(f"  Long signals: {(unanimous_signals == 1).sum()}")
     logger.info(f"  Short signals: {(unanimous_signals == -1).sum()}")
 
-    logger.info(f"\n  → Unanimous has {(unanimous_signals != 0).sum()} vs "
+    logger.info(f"\n  -> Unanimous has {(unanimous_signals != 0).sum()} vs "
                 f"Majority has {(majority_signals != 0).sum()} signals")
 
     # Get individual signals

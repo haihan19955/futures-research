@@ -4,7 +4,7 @@ import numpy as np
 from typing import Optional, Dict
 from hmmlearn import hmm
 
-from ...utils import get_logger, calculate_returns
+from utils import get_logger, calculate_returns
 
 logger = get_logger(__name__)
 

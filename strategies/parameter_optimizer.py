@@ -6,7 +6,7 @@ from itertools import product
 from datetime import datetime, timedelta
 
 from .base_strategy import BaseStrategy
-from ..utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 

@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 
 from .base_signal import BaseSignal
-from ..indicators import SimpleMovingAverage, ATR, ExponentialMovingAverage
+from indicators import SimpleMovingAverage, ATR, ExponentialMovingAverage
 
 
 class MovingAverageCrossover(BaseSignal):
@@ -65,7 +65,7 @@ class MovingAverageCrossover(BaseSignal):
         signals[bearish_cross] = -1
 
         # Forward fill to hold position until next signal
-        signals = signals.replace(0, np.nan).fillna(method='ffill').fillna(0)
+        signals = signals.replace(0, np.nan).ffill().fillna(0)
 
         return signals
 
@@ -131,7 +131,7 @@ class TrendFollowing(BaseSignal):
         signals[short_signal] = -1
 
         # Hold position until opposite signal
-        signals = signals.replace(0, np.nan).fillna(method='ffill').fillna(0)
+        signals = signals.replace(0, np.nan).ffill().fillna(0)
 
         return signals
 
@@ -196,7 +196,7 @@ class BreakoutSignal(BaseSignal):
                     signals.iloc[i] = -1
 
         # Hold position
-        signals = signals.replace(0, np.nan).fillna(method='ffill').fillna(0)
+        signals = signals.replace(0, np.nan).ffill().fillna(0)
 
         return signals
 

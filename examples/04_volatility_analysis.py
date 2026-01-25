@@ -116,7 +116,7 @@ def example_volatility_clustering():
     logger.info(f"  Significant: {lb_test['significant']}")
 
     if lb_test['significant']:
-        logger.info(f"  → Strong evidence of volatility clustering")
+        logger.info(f"  -> Strong evidence of volatility clustering")
 
     # Volatility persistence
     persistence = clustering.calculate_volatility_persistence(data, window=20)
@@ -125,11 +125,11 @@ def example_volatility_clustering():
     logger.info(f"  Persistence coefficient: {persistence:.3f}")
 
     if persistence > 0.7:
-        logger.info(f"  → High persistence: volatility shocks persist")
+        logger.info(f"  -> High persistence: volatility shocks persist")
     elif persistence > 0.4:
-        logger.info(f"  → Moderate persistence")
+        logger.info(f"  -> Moderate persistence")
     else:
-        logger.info(f"  → Low persistence: volatility mean-reverts quickly")
+        logger.info(f"  -> Low persistence: volatility mean-reverts quickly")
 
 
 def example_regime_analysis():

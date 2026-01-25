@@ -5,8 +5,8 @@ from typing import Dict, List, Optional, Any
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from ..strategies.base_strategy import BaseStrategy
-from ..utils import get_logger
+from strategies.base_strategy import BaseStrategy
+from utils import get_logger
 
 logger = get_logger(__name__)
 

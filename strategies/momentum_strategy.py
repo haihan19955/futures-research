@@ -2,8 +2,8 @@
 import pandas as pd
 
 from .base_strategy import BaseStrategy
-from ..signals import MovingAverageCrossover, TrendFollowing
-from ..indicators import ATR
+from signals import MovingAverageCrossover, TrendFollowing
+from indicators import ATR
 
 
 class MomentumStrategy(BaseStrategy):

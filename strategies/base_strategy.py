@@ -4,7 +4,7 @@ from typing import Dict, Any, Optional
 import pandas as pd
 import numpy as np
 
-from ..utils import get_logger, calculate_returns
+from utils import get_logger, calculate_returns
 
 logger = get_logger(__name__)
 
@@ -133,7 +133,7 @@ class BaseStrategy(ABC):
         Returns:
             Dictionary with performance metrics
         """
-        from ..utils.math_utils import (
+        from utils.math_utils import (
             calculate_sharpe_ratio,
             calculate_max_drawdown,
             calculate_sortino_ratio,

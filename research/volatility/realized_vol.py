@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from typing import Optional, Dict, Any
 
-from ...utils import get_logger, calculate_returns
+from utils import get_logger, calculate_returns
 
 logger = get_logger(__name__)
 

@@ -4,8 +4,8 @@ from typing import List, Optional, Dict
 import pandas as pd
 import numpy as np
 
-from ..loaders.base_loader import BaseDataLoader
-from .roll_rules import BaseRollRule, get_roll_rule
+from data.loaders.base_loader import BaseDataLoader
+from data.continuous.roll_rules import BaseRollRule, get_roll_rule
 from utils import get_logger, parse_contract_symbol, get_expiry_date
 
 logger = get_logger(__name__)

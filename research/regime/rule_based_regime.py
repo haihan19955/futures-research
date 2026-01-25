@@ -3,8 +3,8 @@ import pandas as pd
 import numpy as np
 from typing import Dict, List
 
-from ...indicators import SimpleMovingAverage, ATR, RSI
-from ...utils import get_logger, calculate_returns
+from indicators import SimpleMovingAverage, ATR, RSI
+from utils import get_logger, calculate_returns
 
 logger = get_logger(__name__)
 

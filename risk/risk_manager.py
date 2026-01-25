@@ -4,7 +4,7 @@ import numpy as np
 from typing import Dict, Optional, Tuple
 from enum import Enum
 
-from ..utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 

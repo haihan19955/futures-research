@@ -4,7 +4,7 @@ import numpy as np
 from typing import List, Dict, Callable
 
 from .base_signal import BaseSignal
-from ..utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 

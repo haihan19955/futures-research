@@ -4,7 +4,7 @@ import numpy as np
 from typing import List, Dict
 
 from .base_strategy import BaseStrategy
-from ..utils import get_logger
+from utils import get_logger
 
 logger = get_logger(__name__)
 
@@ -93,7 +93,7 @@ class MultiStrategy(BaseStrategy):
 
         Adjusts weights based on strategy volatility.
         """
-        from ..utils import calculate_returns
+        from utils import calculate_returns
 
         returns = calculate_returns(data['close'], method='simple')
 
@@ -123,7 +123,7 @@ class MultiStrategy(BaseStrategy):
 
         Allocates more to better performing strategies.
         """
-        from ..utils import calculate_returns
+        from utils import calculate_returns
 
         returns = calculate_returns(data['close'], method='simple')
 
@@ -171,7 +171,7 @@ class MultiStrategy(BaseStrategy):
         Returns:
             DataFrame with strategy contributions
         """
-        from ..utils import calculate_returns
+        from utils import calculate_returns
 
         returns = calculate_returns(data['close'], method='simple')
 
@@ -196,7 +196,7 @@ class MultiStrategy(BaseStrategy):
         Returns:
             Correlation matrix
         """
-        from ..utils import calculate_returns
+        from utils import calculate_returns
 
         returns = calculate_returns(data['close'], method='simple')
 

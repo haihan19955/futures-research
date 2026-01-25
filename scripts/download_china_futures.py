@@ -87,7 +87,7 @@ def download_futures_data_akshare(symbol: str, ak_symbol: str, name: str, exchan
         df = ak.get_futures_daily(symbol=ak_symbol)
 
         if df is None or df.empty:
-            print(f"  ⚠️  {symbol}: 没有数据可下载")
+            print(f"  [WARNING]️  {symbol}: 没有数据可下载")
             return
 
         # 标准化列名（转换为英文小写）
@@ -127,12 +127,12 @@ def download_futures_data_akshare(symbol: str, ak_symbol: str, name: str, exchan
         output_file = DATA_DIR / f"{symbol}_daily.csv"
         df.to_csv(output_file)
 
-        print(f"  ✓ 成功: {len(df)} 行数据已保存到 {output_file}")
+        print(f"  [OK] 成功: {len(df)} 行数据已保存到 {output_file}")
         if len(df) > 0:
             print(f"    日期范围: {df.index[0].date()} 到 {df.index[-1].date()}")
 
     except Exception as e:
-        print(f"  ✗ 错误: {symbol} 下载失败 - {e}")
+        print(f"  [ERROR] 错误: {symbol} 下载失败 - {e}")
         print(f"    提示: 可能需要检查 AkShare 文档确认正确的函数和参数")
 
 
@@ -153,7 +153,7 @@ def download_using_alternative_method(symbol: str, ak_symbol: str, name: str, ex
         df = ak.futures_main_sina(symbol=ak_symbol)
 
         if df is None or df.empty:
-            print(f"  ⚠️  {symbol}: 没有数据可下载")
+            print(f"  [WARNING]️  {symbol}: 没有数据可下载")
             return
 
         # 重命名列
@@ -173,12 +173,12 @@ def download_using_alternative_method(symbol: str, ak_symbol: str, name: str, ex
         output_file = DATA_DIR / f"{symbol}_daily.csv"
         df.to_csv(output_file)
 
-        print(f"  ✓ 成功: {len(df)} 行数据已保存")
+        print(f"  [OK] 成功: {len(df)} 行数据已保存")
         if len(df) > 0:
             print(f"    日期范围: {df.index[0].date()} 到 {df.index[-1].date()}")
 
     except Exception as e:
-        print(f"  ✗ 备用方法也失败: {e}")
+        print(f"  [ERROR] 备用方法也失败: {e}")
 
 
 def main():
@@ -220,7 +220,7 @@ def main():
     success_count = 0
     for symbol in symbols_to_download:
         if symbol not in CHINA_FUTURES:
-            print(f"⚠️  未知品种: {symbol}")
+            print(f"[WARNING]️  未知品种: {symbol}")
             continue
 
         ak_symbol, name, exchange = CHINA_FUTURES[symbol]
@@ -235,7 +235,7 @@ def main():
                 download_futures_data_akshare(symbol, ak_symbol, name, exchange)
                 success_count += 1
             except Exception as e:
-                print(f"  ✗ 所有方法都失败: {e}")
+                print(f"  [ERROR] 所有方法都失败: {e}")
 
         # 避免请求过快
         time.sleep(0.5)

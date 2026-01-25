@@ -3,8 +3,8 @@ import pandas as pd
 import numpy as np
 
 from .base_signal import BaseSignal
-from ..indicators import BollingerBands, RSI
-from ..utils import zscore
+from indicators import BollingerBands, RSI
+from utils import zscore
 
 
 class BollingerBandReversion(BaseSignal):
